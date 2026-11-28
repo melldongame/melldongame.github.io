@@ -1,0 +1,1258 @@
+<title>Game UI Portfolio (Jeon Sang Cheol)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+/* Layout: quiet index of 16:9 title-screen covers; each opens a detail page with meta strip and a screen gallery */
+:root {
+  --bg: #F3F4F2;
+  --surface: #FFFFFF;
+  --fg: #151715;
+  --muted: #697068;
+  --line: #DCE0D9;
+  --accent: #2E55E6;
+  --mark: #D4432B;
+  --font-display: "Archivo", "IBM Plex Sans KR", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1110; --surface: #181B19; --fg: #ECEEE9; --muted: #8F968D; --line: #2A2F2B; --accent: #8199FF; --mark: #FF7D63;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1110; --surface: #181B19; --fg: #ECEEE9; --muted: #8F968D; --line: #2A2F2B; --accent: #8199FF; --mark: #FF7D63;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 80px;
+}
+@media (min-width: 720px) {
+  .wrap { padding-left: max(40px, env(safe-area-inset-left, 0px)); padding-right: max(40px, env(safe-area-inset-right, 0px)); }
+}
+
+/* Header */
+.top {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px;
+  padding-bottom: 20px; border-bottom: 1px solid var(--line);
+}
+.brand { text-decoration: none; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.brand b { font-family: var(--font-display); font-weight: 800; font-size: 18px; letter-spacing: -0.01em; }
+.brand span, .contact { font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+.contact { user-select: all; text-transform: none; }
+
+/* Index */
+.intro { display: grid; gap: 16px; padding-block: 56px 40px; }
+.intro h1 {
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(30px, 5vw, 52px);
+  line-height: 1.08; letter-spacing: -0.025em; margin: 0; max-width: 16ch; text-wrap: balance;
+}
+.intro p { margin: 0; color: var(--muted); max-width: 52ch; }
+.count { font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* Front: intro quote + contacts, then career list */
+.profile { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px 64px; padding-block: 56px 48px; align-items: start; }
+.intro-q { border-left: 3px solid var(--fg); padding-left: 32px; display: grid; gap: 2px; font-size: 16px; line-height: 1.75; max-width: 46ch; }
+.intro-q h1 { font-family: var(--font-body); font-size: inherit; font-weight: 400; line-height: inherit; margin: 0; }
+.intro-q h1 b { font-weight: 700; }
+.intro-q p { margin: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.contact-list { margin: 0; padding-left: 20px; display: grid; gap: 10px; font-size: 16px; }
+.contact-list b { font-weight: 700; }
+.contact-list span { user-select: all; }
+.exp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 20px 48px; padding-block: 44px 56px; border-top: 1px solid var(--line); }
+.exp-label { display: grid; gap: 14px; align-content: start; }
+.exp-label h2 { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: clamp(22px, 2.4vw, 26px); line-height: 1.3; letter-spacing: -0.01em; color: var(--muted); margin: 0; max-width: 11ch; }
+.exp-label span { color: var(--muted); font-size: 15px; }
+.exp-total { margin: 0 0 8px; color: var(--mark); font-size: 17px; font-weight: 600; }
+.exp-item { padding-block: 16px 18px; }
+.exp-item + .exp-item { border-top: 1px solid var(--line); }
+.exp-item h3 { margin: 0 0 12px; font-size: 17px; font-weight: 400; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.exp-item h3 b { font-weight: 700; }
+.exp-item .sep { color: var(--muted); }
+.exp-item .period { color: var(--muted); font-size: 15px; }
+.exp-item ul { margin: 0; padding-left: 24px; display: grid; gap: 8px; color: var(--muted); font-size: 15px; }
+.exp-item a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.exp-item a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.skill-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.skill { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.skill-head { display: flex; align-items: center; gap: 12px; }
+.skill-head img { width: 28px; height: 28px; border-radius: 6px; flex: none; }
+.skill-head b { font-size: 17px; font-weight: 600; }
+.skill p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+@media (max-width: 560px) { .skill-grid { grid-template-columns: 1fr; } }
+.works-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-top: 44px; margin-bottom: 36px; border-top: 1px solid var(--line); }
+.works-head h2 { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: clamp(22px, 2.4vw, 26px); color: var(--muted); margin: 0; }
+@media (max-width: 760px) {
+  .profile, .exp { grid-template-columns: 1fr; }
+  .intro-q { padding-left: 20px; }
+}
+
+/* App icon shelf, Google Play style */
+.apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 160px)); gap: 36px 28px; }
+.app { text-decoration: none; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.icon {
+  aspect-ratio: 1; max-width: 100%; border-radius: 22%; overflow: hidden; background: var(--line);
+  box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 10px 24px -12px rgba(0,0,0,.4);
+  transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s;
+}
+.icon img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ph-icon { display: grid; place-items: center; color: #fff; font-family: var(--font-display); font-weight: 800; font-size: 40px; letter-spacing: 0.02em; }
+.app:hover .icon, .app:focus-visible .icon { transform: translateY(-4px); box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 18px 32px -14px rgba(0,0,0,.5); }
+.app:focus-visible { outline: none; }
+.app:focus-visible .icon { outline: 2px solid var(--accent); outline-offset: 4px; }
+.app-name { display: grid; gap: 2px; }
+.app-name b { font-family: var(--font-display); font-weight: 700; font-size: 15px; line-height: 1.3; }
+.app-name span { font-size: 12px; color: var(--muted); }
+.app:hover b { color: var(--accent); }
+
+/* Hover preview card for app icons (pointer devices only) */
+.pv {
+  position: fixed; z-index: 40; width: 340px; max-width: calc(100vw - 32px); padding: 10px; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: 0 24px 48px -20px rgba(0,0,0,.45);
+  display: grid; gap: 8px; pointer-events: none;
+  opacity: 0; transform: translateY(6px); transition: opacity .18s, transform .18s;
+}
+.pv.on { opacity: 1; transform: none; }
+.pv img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pv-cover { aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: var(--line); }
+.pv-thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.pv-thumbs div { aspect-ratio: 16 / 10; border-radius: 4px; overflow: hidden; background: var(--line); }
+.pv-meta { display: grid; gap: 2px; padding: 4px 2px 2px; }
+.pv-meta b { font-family: var(--font-display); font-size: 15px; }
+.pv-meta span { font-size: 12px; color: var(--muted); }
+.pv-strip { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 56px)); justify-content: center; gap: 6px; padding: 10px; border-radius: 6px; }
+.pv-strip img { aspect-ratio: 1080 / 2400; border-radius: 4px; }
+.pv-empty { display: grid; place-items: center; aspect-ratio: 16 / 9; border-radius: 6px; background: var(--bg); color: var(--muted); font-size: 13px; }
+.pv-empty .icon { width: 72px; box-shadow: none; }
+@media (hover: none) { .pv { display: none; } }
+@media (prefers-reduced-motion: reduce) { .pv { transition: none; } }
+
+/* Company sections, newest first */
+.company + .company { margin-top: 64px; }
+.co-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding-bottom: 12px; margin-bottom: 28px; border-bottom: 1px solid var(--line); }
+.co-head h2 { font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: -0.01em; margin: 0; }
+.co-head span { font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .icon { transition: none; } }
+
+/* Shots: real images or generated placeholders */
+.shot { position: relative; overflow: hidden; border-radius: 6px; background: var(--line); max-width: 100%; aspect-ratio: 16 / 9; }
+.shot.portrait { aspect-ratio: 9 / 16; }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shot.has-img { aspect-ratio: auto; background: transparent; }
+.shot.has-img img { height: auto; }
+.ph { position: absolute; inset: 0; color: #fff; display: grid; }
+.ph-title { place-items: center; text-align: center; }
+.ph-title .logo { font-family: var(--font-display); font-weight: 800; font-size: clamp(22px, 4.4cqw, 54px); letter-spacing: 0.04em; line-height: 1; text-shadow: 0 4px 24px rgba(0,0,0,.35); }
+.ph-title .sub { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.3em; opacity: .8; margin-top: 10px; }
+.ph-title .tap { position: absolute; bottom: 9%; left: 0; right: 0; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.32em; animation: blink 1.6s ease-in-out infinite; }
+.shot { container-type: inline-size; }
+.portrait .ph-title .logo { font-size: clamp(20px, 11cqw, 48px); }
+@keyframes blink { 50% { opacity: .25; } }
+
+.ph-ui { grid-template-rows: auto 1fr auto; gap: 6%; padding: 5%; }
+.ph-ui .bar { display: flex; gap: 3%; }
+.ph-ui .bar i { display: block; height: clamp(8px, 3cqw, 18px); border-radius: 99px; background: rgba(255,255,255,.22); flex: 1; }
+.ph-ui .bar i:first-child { flex: 2.4; background: rgba(255,255,255,.4); }
+.ph-ui .body { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: 4%; align-content: start; }
+.ph-ui .body i { display: block; aspect-ratio: 1; border-radius: 10%; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.18); }
+.ph-ui .label {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+  background: rgba(0,0,0,.45); padding: 6px 10px; border-radius: 4px; white-space: nowrap;
+}
+
+/* Detail */
+.back { display: inline-flex; gap: 8px; align-items: center; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--muted); text-decoration: none; margin-top: 32px; }
+.back:hover { color: var(--accent); }
+.d-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 24px; padding-block: 28px 32px; }
+.d-head .icon { width: clamp(64px, 12vw, 104px); }
+.d-head > div:last-child { display: grid; gap: 6px; min-width: 0; }
+@media (max-width: 480px) { .d-head { grid-template-columns: 1fr; gap: 16px; } }
+.d-head h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(32px, 6vw, 68px); line-height: 1; letter-spacing: -0.03em; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+.d-head .ko { color: var(--muted); font-size: 15px; }
+.meta { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 36px 0 0; }
+.meta div { padding: 16px 16px 16px 0; min-width: 0; }
+.meta div + div { padding-left: 16px; border-left: 1px solid var(--line); }
+.meta dt { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+.meta dd { margin: 4px 0 0; font-weight: 500; }
+@media (max-width: 640px) {
+  .meta { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .meta div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .meta div:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+.overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px 48px; padding-block: 40px 56px; }
+.overview h3, .gallery-head { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin: 0; }
+.overview p { margin: 0; max-width: 62ch; }
+@media (max-width: 720px) { .overview { grid-template-columns: 1fr; } }
+
+.gallery-head { padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 28px; display: flex; justify-content: space-between; }
+/* Mixed gallery: landscape screens take a full row, portrait screens sit three to a row (two on phones) */
+.gallery { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px 20px; align-items: start; }
+.gallery figure.landscape { grid-column: span 6; }
+.gallery figure.portrait { grid-column: span 2; }
+@media (max-width: 640px) { .gallery figure.portrait { grid-column: span 3; } }
+.empty { margin: 0; color: var(--muted); }
+
+/* Work sections: section > group > tiles; the lead tile of a group spans the full row */
+.sec + .sec { margin-top: 88px; }
+.sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; margin-bottom: 32px; border-bottom: 1px solid var(--fg); }
+.sec-head h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(24px, 3.4vw, 32px); letter-spacing: -0.02em; margin: 0; }
+.sec-head span { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.grp + .grp { margin-top: 56px; }
+.grp-head { display: grid; gap: 4px; margin-bottom: 18px; }
+.grp-head h3 { font-size: 17px; font-weight: 600; margin: 0; }
+.grp-head p { margin: 0; color: var(--muted); font-size: 14px; max-width: 62ch; }
+.tiles { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 28px 16px; }
+.tiles.lead > .tile:first-child { grid-column: 1 / -1; }
+.tile { margin: 0; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.tile button { display: block; width: 100%; padding: 0; border: 0; border-radius: 6px; overflow: hidden; background: var(--line); cursor: zoom-in; }
+.tile img { display: block; width: 100%; height: auto; object-fit: cover; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.tile button:hover img { transform: scale(1.025); }
+.tile button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.tile figcaption { font-size: 13px; color: var(--muted); line-height: 1.4; }
+.tiles.lead > .tile:first-child figcaption { font-size: 14px; }
+@media (max-width: 720px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; } }
+@media (max-width: 480px) { .tiles[data-cols="2"] { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .tiles[data-cols="5"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Spine animation cards */
+.spines { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 20px 16px; }
+.spine { margin: 0; display: grid; gap: 10px; min-width: 0; }
+.spine-stage {
+  position: relative; aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden;
+  background: linear-gradient(180deg, var(--surface) 55%, var(--bg)); border: 1px solid var(--line);
+}
+.spine-stage::after { content: ""; position: absolute; left: 26%; right: 26%; bottom: 8%; height: 5%; border-radius: 50%; background: rgba(0,0,0,.14); filter: blur(5px); }
+/* The whole animation always fits inside the stage, resting on the floor */
+.spine-stage img { position: absolute; z-index: 1; inset: 8% 6% 9%; width: 88%; height: 83%; object-fit: contain; object-position: center bottom; }
+.spine figcaption { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.spine figcaption b { font-size: 14px; font-weight: 600; }
+.chips { display: flex; gap: 4px; }
+.chip {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; padding: 3px 9px; border-radius: 99px;
+  border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer;
+}
+.chip:hover { color: var(--fg); border-color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chip-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; color: var(--muted); }
+/* UI effect clips: dark screen, whole clip visible, click to enlarge */
+.spines.fx .spine-stage { aspect-ratio: 3 / 4; background: #1B1E1C; border-color: #1B1E1C; }
+.spines.fx .spine-stage::after { display: none; }
+.spines.fx .spine-stage img { inset: 4%; width: 92%; height: 92%; object-position: center; }
+button.spine-stage { display: block; width: 100%; padding: 0; cursor: zoom-in; }
+button.spine-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 720px) { .spines { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; } }
+
+/* Hero gameplay video */
+.hero-video { border-radius: 6px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; max-width: 100%; }
+.hero-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Hero strip of phone screens for portrait games */
+.strip { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 200px)); justify-content: center; gap: clamp(8px, 1.6vw, 20px); padding: clamp(16px, 3.2vw, 44px); border-radius: 6px; }
+.promo { display: block; width: min(100%, 360px); aspect-ratio: 9 / 16; border-radius: 12px; background: #000; }
+.strip img, .strip video { display: block; width: 100%; aspect-ratio: 1080 / 2400; object-fit: cover; border-radius: clamp(6px, 1vw, 12px); box-shadow: 0 16px 32px -14px rgba(0,0,0,.6); }
+@media (max-width: 640px) { .strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } .strip img:nth-child(n+4) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .tile img { transition: none; } }
+
+.lb-fig { margin: 0; display: grid; gap: 12px; justify-items: center; cursor: default; }
+.lb-fig img { display: block; max-width: min(94vw, 1600px); max-height: 82vh; width: auto; height: auto; border-radius: 6px; }
+.lb-fig figcaption { color: #ECEEE9; font-size: 14px; text-align: center; }
+.lb-fig figcaption span { font-family: var(--font-mono); font-size: 12px; color: #8F968D; margin-left: 10px; font-variant-numeric: tabular-nums; }
+.lb-nav {
+  position: fixed; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border: 0; border-radius: 50%;
+  background: rgba(255,255,255,.14); color: #fff; font-size: 26px; line-height: 1; cursor: pointer;
+}
+.lb-nav:hover { background: rgba(255,255,255,.26); }
+.lb-prev { left: max(16px, env(safe-area-inset-left, 0px)); }
+.lb-next { right: max(16px, env(safe-area-inset-right, 0px)); }
+@media (max-width: 720px) { .lb-nav { top: auto; bottom: max(16px, env(safe-area-inset-bottom, 0px)); transform: none; } }
+figure { margin: 0; display: grid; gap: 10px; min-width: 0; }
+figure .shot { cursor: zoom-in; }
+figcaption { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+figcaption b { font-weight: 600; }
+figcaption span { color: var(--muted); font-size: 14px; }
+
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 80px; border-top: 1px solid var(--line); padding-top: 24px; }
+.pager a { text-decoration: none; display: grid; gap: 2px; }
+.pager a:last-child { text-align: right; }
+.pager small { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+.pager b { font-family: var(--font-display); font-size: clamp(16px, 2.4vw, 22px); }
+.pager a:hover b { color: var(--accent); }
+
+footer { margin-top: 80px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+
+/* Lightbox */
+.lb { position: fixed; inset: 0; z-index: 50; background: rgba(8,9,8,.88); display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); cursor: zoom-out; }
+.lb .shot { width: min(94vw, calc(86vh * 16 / 9)); border-radius: 8px; }
+.lb .shot.portrait { width: min(94vw, calc(86vh * 9 / 16)); }
+.lb .shot.has-img { width: auto; }
+.lb .shot.has-img img { width: auto; max-width: 94vw; max-height: 86vh; }
+.lb .cap { color: #ECEEE9; font-size: 14px; margin-top: 12px; text-align: center; }
+
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .ph-title .tap { animation: none; }
+  .card .shot { transition: none; }
+}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#">
+      <b>UI/UX designer 전상철</b>
+    </a>
+    <span class="contact">melldon@naver.com</span>
+  </header>
+  <main id="app"></main>
+  <footer>© 2026 Jeon Sang Cheol</footer>
+</div>
+<div class="lb" id="lb" hidden></div>
+
+<script>
+// Replace each project's cover / screens[].src with real image paths (e.g. "images/nova/title.png").
+// Leave src empty to show the generated placeholder.
+// Each screen can set orient: "portrait" | "landscape" (defaults to the project's orient).
+const projects = [
+  {
+    id: "counter-side", title: "COUNTER SIDE", ko: "카운터사이드",
+    genre: "어반 판타지 RPG", year: "2020 – 2022", role: "UI/UX · 리소스 · 배너", tools: "",
+    orient: "landscape", hue: [226, 252], cover: "images/counterside/ev-04.jpg", icon: "images/counterside/icon.jpg",
+    summary: "글로벌 라이브서비스 / 배너 / 아이콘 리소스 위주 작업",
+    screens: [],
+    dir: "images/counterside/",
+    sections: [
+      { title: "UI/UX", groups: [
+        { title: "전황 일람", note: "추가 지원(버프)과 고강도 계획(디버프) 중 하나를 골라 점수 보정을 정하는 보스전 설정 화면", cols: 2, lead: true, ratio: "16 / 9", items: [
+          { f: "ui-01", name: "초기 화면" },
+          { f: "ui-02", name: "추가 지원 선택" },
+          { f: "ui-03", name: "고강도 계획 선택" }
+        ] },
+        { title: "타임어택", note: "클래스별 최단 클리어 기록을 겨루는 콘텐츠", cols: 2, lead: true, ratio: "16 / 9", items: [
+          { f: "ui-05", name: "클래스별 스테이지" },
+          { f: "ui-04", name: "작전 메뉴 썸네일" },
+          { f: "ui-06", name: "리더보드 팝업" }
+        ] }
+      ] },
+      { title: "리소스", groups: [
+        { title: "아이콘 · 프레임 · 상품", cols: 2, lead: true, ratio: "3 / 2", items: [
+          { f: "res-01", name: "유저 프레임" },
+          { f: "res-02", name: "스킬 아이콘 1" },
+          { f: "res-03", name: "스킬 아이콘 2" },
+          { f: "res-04", name: "패키지 상품" },
+          { f: "res-05", name: "이벤트 재화" },
+          { f: "res-06", name: "계약 미션 배너" },
+          { f: "res-07", name: "이벤트 미션 배너" }
+        ] }
+      ] },
+      { title: "배너", groups: [
+        { title: "기념 이벤트 채용", note: "200일부터 2주년까지, 기념일마다 진행한 이벤트 채용 화면", cols: 2, ratio: "16 / 9", items: [
+          { f: "ev-01", name: "200일 기념" },
+          { f: "ev-02", name: "500일 기념" },
+          { f: "ev-03", name: "1.5주년" },
+          { f: "ev-04", name: "2주년" }
+        ] },
+        { title: "사원 채용", note: "신규 SSR 사원 출시마다 제작한 채용 배너", cols: 3, ratio: "16 / 9", items: [
+          { f: "rc-01", name: "갬블러" },
+          { f: "rc-02", name: "구원기사단 · 루크레시아" },
+          { f: "rc-03", name: "구원기사단 · 클라레스" },
+          { f: "rc-04", name: "그로니아 보안국 · 크리스" },
+          { f: "rc-05", name: "기적심의회 · 비블리데 루체" },
+          { f: "rc-06", name: "나이엘" },
+          { f: "rc-07", name: "델타 세븐 · 제이나 크로펠" },
+          { f: "rc-08", name: "라라예거" },
+          { f: "rc-09", name: "마리아 안토노프" },
+          { f: "rc-10", name: "민병대 · 최지훈" },
+          { f: "rc-11", name: "북방 합의체 · 골리앗" },
+          { f: "rc-12", name: "북방 합의체 · 그렌델" },
+          { f: "rc-13", name: "사흉신 · 루루 나이트메어" },
+          { f: "rc-14", name: "스케빈져 · 기계수집가" },
+          { f: "rc-15", name: "알트 소대 · 샤오린" },
+          { f: "rc-16", name: "엘리시움 필하모닉 · 셰나" },
+          { f: "rc-17", name: "오즈 · 도로시" },
+          { f: "rc-18", name: "왕립 국경 수비대 · 엘라" },
+          { f: "rc-19", name: "제프티바이오테크 · 루시드" },
+          { f: "rc-20", name: "조디악 나이츠 · 에스테로사 드 슈발리에" },
+          { f: "rc-21", name: "침식체 · 모르스" },
+          { f: "rc-22", name: "침식체 · 스피라" },
+          { f: "rc-23", name: "퓨처 앳 워 · 야누스" }
+        ] },
+        { title: "출근 체크", note: "시즌 이벤트와 업데이트에 맞춘 출석 보상 배너", cols: 4, ratio: "1400 / 694", items: [
+          { f: "ck-01", name: "2020 할로윈" },
+          { f: "ck-02", name: "2021 따뜻한 산장 연회" },
+          { f: "ck-03", name: "근로자의 날" },
+          { f: "ck-04", name: "어린이의 마음" },
+          { f: "ck-05", name: "여우가면의 특별 선물" },
+          { f: "ck-06", name: "장비 강화 시즌" },
+          { f: "ck-07", name: "7티어 기념 특별 보급" },
+          { f: "ck-08", name: "재무장 기념 특별 보급" }
+        ] }
+      ] }
+    ]
+  },
+  {
+    id: "sonyeo-chongsa", title: "소녀총사 키우기", ko: "",
+    genre: "방치형 RPG", year: "", role: "UI/UX 전체 · 광고 배너 · 스토어 배너", tools: "",
+    orient: "portrait", hue: [22, 40], cover: "", icon: "images/sonyeo-chongsa/icon.jpg",
+    summary: "UI / UX 전체 / 광고배너 / 스토어배너",
+    screens: [],
+    dir: "images/sonyeo-chongsa/",
+    strip: ["a1", "a4", "b2", "b5", "b9"],
+    sections: [
+      { title: "UI / UX", groups: [
+        { title: "메인 · 성장", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "a1", name: "메인 · 스탯 강화" }, { f: "a2", name: "보스 등장" }, { f: "a3", name: "보스 전투" },
+          { f: "a9", name: "유물" }, { f: "b1", name: "특성" }
+        ] },
+        { title: "정보 · 팝업", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "a4", name: "유저 정보" }, { f: "a5", name: "랭킹" }, { f: "a6", name: "코스튬" },
+          { f: "a7", name: "퀘스트" }, { f: "a8", name: "자동 보상" }
+        ] },
+        { title: "장비 · 펫", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "b2", name: "장비" }, { f: "b3", name: "장신구" }, { f: "b4", name: "펫" }
+        ] },
+        { title: "던전", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "b5", name: "던전 목록" }, { f: "b6", name: "던전 스테이지" }
+        ] },
+        { title: "소환 · 상점", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "b7", name: "장비 소환" }, { f: "b8", name: "유물 소환" }, { f: "b9", name: "패키지" },
+          { f: "c1", name: "재화 상점" }, { f: "c2", name: "마일리지 상점" }
+        ] }
+      ] }
+    ]
+  },
+  {
+    id: "eternal-heroes", title: "이터널 히어로즈", ko: "",
+    genre: "방치형 RPG", year: "", role: "UI/UX 전체 · 광고 배너 · 스토어 배너", tools: "",
+    orient: "portrait", hue: [42, 268], cover: "", icon: "images/eternal-heroes/icon.jpg",
+    summary: "UI / UX 전체 / 광고배너 / 스토어배너",
+    screens: [],
+    dir: "images/eternal-heroes/",
+    strip: ["a1", "a3", "c1", "e5", "f3"],
+    sections: [
+      { title: "UI / UX", groups: [
+        { title: "타이틀 · 로딩", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "a1", name: "타이틀" }, { f: "a2", name: "로딩" }, { f: "b1", name: "절전 모드" }, { f: "b2", name: "절전 모드 해제" }
+        ] },
+        { title: "메인 · 팝업", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "a3", name: "메인 전투" }, { f: "a4", name: "유저 정보" }, { f: "a5", name: "초상화 변경" },
+          { f: "a6", name: "닉네임 변경" }, { f: "a7", name: "광고 버프" }, { f: "a8", name: "재화 정보" },
+          { f: "a9", name: "설정" }, { f: "b3", name: "우편함" }, { f: "b4", name: "퀘스트" },
+          { f: "b5", name: "랭킹" }, { f: "b6", name: "자동 보상" }, { f: "b7", name: "빠른 전투" }
+        ] },
+        { title: "영웅", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "b8", name: "영웅 목록" }, { f: "b9", name: "영웅 관리" }, { f: "c1", name: "영웅 상세" },
+          { f: "c2", name: "장착 장비" }, { f: "c3", name: "장비 교체" }, { f: "c4", name: "스킬 정보" },
+          { f: "c5", name: "영웅 초기화" }, { f: "c6", name: "상세 스탯" }, { f: "c7", name: "배치 · 시너지" },
+          { f: "c8", name: "배치 편성" }, { f: "c9", name: "도감" }, { f: "d1", name: "속성 도감" }, { f: "d2", name: "도감 보상" }
+        ] },
+        { title: "장비", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "d3", name: "장비 목록" }, { f: "d4", name: "장비 강화" }, { f: "d5", name: "조합" },
+          { f: "d6", name: "조합 재료 선택" }, { f: "d7", name: "조합 준비" }, { f: "d8", name: "조합 결과" }, { f: "d9", name: "일괄 관리" }
+        ] },
+        { title: "모험 · 던전", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "e1", name: "모험" }, { f: "e2", name: "강화석 던전" }, { f: "e3", name: "던전 편성" }, { f: "e4", name: "경험의 정수 던전" }
+        ] },
+        { title: "소환 · 상점", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "e5", name: "영웅 소환" }, { f: "e6", name: "소환 확률" }, { f: "e7", name: "소환 레벨 보상" },
+          { f: "e8", name: "장비 소환" }, { f: "e9", name: "패키지" }, { f: "f1", name: "재화 상점" },
+          { f: "f2", name: "무료 상점" }, { f: "f3", name: "7일 이벤트" }
+        ] }
+      ] }
+    ]
+  },
+  {
+    id: "dragon-slayer", title: "드래곤 슬레이어 키우기", ko: "",
+    genre: "방치형 RPG", year: "", role: "UI/UX 전체 · 광고 배너 · 스토어 배너", tools: "",
+    orient: "portrait", hue: [214, 196], cover: "", icon: "images/dragon-slayer/icon.jpg",
+    summary: "UI / UX 전체 / 광고배너 / 스토어배너",
+    screens: [],
+    dir: "images/dragon-slayer/",
+    strip: ["a1", "a4", "b7", "c1", "c3"],
+    sections: [
+      { title: "UI / UX", groups: [
+        { title: "타이틀 · 메인", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "a1", name: "타이틀" }, { f: "a2", name: "로딩" }, { f: "a3", name: "오프라인 보상" }, { f: "a4", name: "메인 · 스탯 강화" }
+        ] },
+        { title: "설정 · 팝업", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "a5", name: "설정" }, { f: "a6", name: "출석 보상" }, { f: "a7", name: "언어 변경" },
+          { f: "a8", name: "닉네임 변경" }, { f: "a9", name: "랭킹" }, { f: "b1", name: "유저 정보" },
+          { f: "b2", name: "우편함" }, { f: "b3", name: "퀘스트" }, { f: "b4", name: "칭호" },
+          { f: "b5", name: "칭호 상세" }, { f: "b6", name: "룰렛" }
+        ] },
+        { title: "장비 · 코스튬", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "b7", name: "장비" }, { f: "b8", name: "코스튬 · 머리" }, { f: "b9", name: "코스튬 · 탈것" }
+        ] },
+        { title: "스킬 · 모험 · 소환", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "c1", name: "스킬" }, { f: "c2", name: "정령" }, { f: "c3", name: "모험 지도" }, { f: "c4", name: "소환" }
+        ] }
+      ] }
+    ]
+  },
+  {
+    id: "gotcha", title: "갓쳐", ko: "",
+    genre: "방치형 타워 디펜스", year: "", role: "초기 UI/UX · 광고 · 스토어 배너", tools: "",
+    orient: "portrait", hue: [222, 200], cover: "", icon: "images/gotcha/icon.jpg",
+    summary: "초기 UI / UX / 광고 / 스토어배너",
+    screens: [],
+    dir: "images/gotcha/",
+    strip: ["s1", "s3", "s10", "s8", "s9"],
+    sections: [
+      { title: "UI / UX", groups: [
+        { title: "타이틀 · 메인", cols: 5, ratio: "1080 / 2340", items: [
+          { f: "s1", name: "타이틀" }, { f: "s3", name: "메인 · 성장" }, { f: "s7", name: "절전 모드" }
+        ] },
+        { title: "팝업", cols: 5, ratio: "1080 / 2340", items: [
+          { f: "s4", name: "유저 정보" }, { f: "s5", name: "퀘스트" }, { f: "s2", name: "출석 체크" }, { f: "s6", name: "설정" }
+        ] },
+        { title: "영웅", cols: 5, ratio: "1080 / 2340", items: [
+          { f: "s10", name: "특성" }, { f: "s11", name: "스킬" }, { f: "s12", name: "코스튬" }
+        ] },
+        { title: "이벤트 콘텐츠", cols: 5, ratio: "1080 / 2340", items: [
+          { f: "s8", name: "데스웜의 분노" }, { f: "s9", name: "희귀 몬스터 발견" }
+        ] }
+      ] }
+    ]
+  },
+  {
+    id: "cat-fortress", title: "고양이 요새", ko: "",
+    genre: "방치형 디펜스", year: "", role: "UI/UX · UI 연출 · 캐릭터 스파인 · 광고 · 스토어 배너", tools: "",
+    orient: "portrait", hue: [12, 36], cover: "", icon: "images/cat-fortress/icon.jpg",
+    summary: "UI / UX / UI 연출 / 캐릭터 스파인 / 광고 , 스토어배너",
+    screens: [],
+    dir: "images/cat-fortress/",
+    strip: ["a3", "a4", "c2", "d2", "e1"],
+    sections: [
+      { title: "캐릭터 스파인", groups: [
+        { title: "영웅", kind: "spine", cols: 4, items: [
+          { name: "버서커", anims: [["IDLE", "spine/cha-015-idle.gif"], ["ATK", "spine/cha-015-atk.gif"]] },
+          { name: "메카", anims: [["IDLE", "spine/cha-017-idle.gif"], ["ATK", "spine/cha-017-atk.gif"]] },
+          { name: "기타리스트", anims: [["IDLE", "spine/cha-020-idle.gif"], ["ATK", "spine/cha-020-atk.gif"]] },
+          { name: "메카 캐논", anims: [["IDLE", "spine/cha-025-idle.gif"], ["ATK", "spine/cha-025-atk.gif"]] },
+          { name: "스페이스 마린", anims: [["IDLE", "spine/cha-027-idle.gif"], ["ATK", "spine/cha-027-atk.gif"]] },
+          { name: "파라오 미라", anims: [["MOVE", "spine/cha-028-move.gif"], ["ATK", "spine/cha-028-atk.gif"]] },
+          { name: "수리검", anims: [["IDLE", "spine/cha-029-idle.gif"], ["ATK", "spine/cha-029-atk.gif"]] }
+        ] }
+      ] },
+      { title: "몬스터 스파인", groups: [
+        { title: "보스", kind: "spine", cols: 5, items: [
+          { name: "까마귀 보스", anims: [["MOVE", "spine/crow_boss_move.gif"], ["ATK", "spine/crow_boss_atk.gif"]] },
+          { name: "비둘기 보스", anims: [["MOVE", "spine/pigeon_boss_move.gif"], ["ATK", "spine/pigeon_boss_atk.gif"]] },
+          { name: "황금 고블린", anims: [["MOVE", "spine/gold_golden_goblin_boss_move.gif"], ["ATK", "spine/gold_golden_goblin_boss_atk.gif"]] },
+          { name: "털실 뭉치", anims: [["MOVE", "spine/legacy_yarn_boss_move.gif"], ["ATK", "spine/legacy_yarn_boss_atk.gif"]] },
+          { name: "샌드백", anims: [["MOVE", "spine/exp_punchingbag_boss_move.gif"], ["ATK", "spine/exp_punchingbag_boss_atk.gif"]] }
+        ] },
+        { title: "일반 몬스터", kind: "spine", cols: 4, items: [
+          { name: "박쥐", anims: [["MOVE", "spine/bat_move.gif"], ["ATK", "spine/bat_atk.gif"]] },
+          { name: "까마귀", anims: [["MOVE", "spine/crow_move.gif"], ["ATK", "spine/crow_atk.gif"]] },
+          { name: "비둘기", anims: [["MOVE", "spine/pigeon_move.gif"], ["ATK", "spine/pigeon_atk.gif"]] },
+          { name: "고블린", anims: [["MOVE", "spine/goblin_move.gif"], ["ATK", "spine/goblin_atk.gif"]] },
+          { name: "사이버 쥐", anims: [["MOVE", "spine/rat_cyber_move.gif"], ["ATK", "spine/rat_cyber_atk.gif"]] },
+          { name: "좀비 쥐", anims: [["MOVE", "spine/rat_zombie_move.gif"], ["ATK", "spine/rat_zombie_atk.gif"]] },
+          { name: "늑대인간", anims: [["MOVE", "spine/wolf_lycan_move.gif"], ["ATK", "spine/wolf_lycan_atk.gif"]] },
+          { name: "나무", anims: [["MOVE", "spine/tree_move.gif"]] }
+        ] }
+      ] },
+      { title: "UI / UX", groups: [
+        { title: "타이틀 · 로그인", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "a1", name: "계정 연결" }, { f: "a2", name: "업데이트 알림" }, { f: "a3", name: "타이틀" }
+        ] },
+        { title: "메인 · 성장", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "a4", name: "메인 전투" }, { f: "c1", name: "성장" }, { f: "c3", name: "편성" }
+        ] },
+        { title: "팝업", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "a6", name: "계정 정보" }, { f: "a7", name: "버프" }, { f: "a8", name: "버프 도움말" },
+          { f: "b1", name: "퀘스트" }, { f: "b2", name: "출석부" }, { f: "b3", name: "랭킹" },
+          { f: "b4", name: "랭킹 구간" }, { f: "b6", name: "절전 모드" }, { f: "b7", name: "옵션" },
+          { f: "b8", name: "계정 연동" }, { f: "b9", name: "알림 팝업" }
+        ] },
+        { title: "영웅 · 도감", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "c2", name: "영웅 관리" }, { f: "e2", name: "도감" }, { f: "e3", name: "도감 목록" },
+          { f: "e4", name: "도감 상세" }, { f: "e5", name: "도감 상세 2" }, { f: "e6", name: "보유 효과" }
+        ] },
+        { title: "유물 · 던전", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "c4", name: "유물 소환" }, { f: "c5", name: "유물 소환 보상" }, { f: "c6", name: "던전" },
+          { f: "c7", name: "골드 던전" }, { f: "c8", name: "보관함" }, { f: "c9", name: "아이템 사용" }
+        ] },
+        { title: "소환 · 상점", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "d1", name: "확률 업 소환" }, { f: "d2", name: "영웅 소환" }, { f: "d3", name: "소환 확률" },
+          { f: "d5", name: "장비 소환" }, { f: "d6", name: "패키지" }, { f: "d7", name: "일일 · 주간 상점" }, { f: "d8", name: "재화 상점" }
+        ] }
+      ] },
+      { title: "UI 연출", groups: [
+        { title: "전투 · 소환 연출", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "a5", name: "보스 등장" }, { f: "a9", name: "스킬 연출" }, { f: "d9", name: "스킬 연출 2" },
+          { f: "b5", name: "패배" }, { f: "d4", name: "소환 연출" }, { f: "e1", name: "전설 영웅 획득 찬스" }
+        ] }
+      ] },
+      { title: "광고 · 스토어 배너", groups: [
+        { title: "광고 배너", cols: 5, ratio: "1 / 1", items: [
+          { f: "ad-01", name: "배너 1" }, { f: "ad-02", name: "배너 2" }, { f: "ad-03", name: "배너 3" },
+          { f: "ad-04", name: "배너 4" }, { f: "ad-05", name: "배너 5" }, { f: "ad-06", name: "배너 6" },
+          { f: "ad-07", name: "배너 7" }, { f: "ad-08", name: "배너 8" }, { f: "ad-09", name: "배너 9" }, { f: "ad-10", name: "배너 10" }
+        ] }
+      ] }
+    ]
+  },
+  {
+    id: "surprise-defense", title: "깜짝 디펜스", ko: "",
+    genre: "전략 타워 디펜스", year: "", role: "UI/UX · UI 연출 · 캐릭터 스파인 · 광고 · 스토어 배너", tools: "",
+    orient: "portrait", hue: [196, 150], cover: "", icon: "images/surprise-defense/icon.jpg",
+    summary: "UI / UX / UI 연출 / 캐릭터 스파인 / 광고 , 스토어배너",
+    screens: [],
+    dir: "images/surprise-defense/",
+    strip: ["a1", "a3", "b3", "d3", "e1"],
+    sections: [
+      { title: "캐릭터 스파인", groups: [
+        { title: "영웅", kind: "spine", cols: 4, items: [
+          { name: "새싹 망치", anims: [["ATK", "spine/cha_001_atk.gif"]] },
+          { name: "해골", anims: [["ATK", "spine/cha_004_atk.gif"]] },
+          { name: "사냥꾼", anims: [["ATK", "spine/cha_013_atk.gif"]] },
+          { name: "로봇", anims: [["IDLE", "spine/cha_016_idle.gif"]] },
+          { name: "궁수", anims: [["ATK", "spine/cha_019_atk.gif"]] },
+          { name: "바바리안", anims: [["ATK", "spine/cha_020_atk.gif"]] },
+          { name: "새총", anims: [["ATK", "spine/cha_021_atk.gif"]] },
+          { name: "늑대", anims: [["IDLE", "spine/cha_024_idle.gif"]] },
+          { name: "눈사람", anims: [["IDLE", "spine/cha_028_idle.gif"]] },
+          { name: "큰부리새", anims: [["IDLE", "spine/cha_031_idle.gif"]] },
+          { name: "닌자", anims: [["IDLE", "spine/cha_032_idle.gif"]] }
+        ] }
+      ] },
+      { title: "몬스터 스파인", groups: [
+        { title: "보스", kind: "spine", cols: 4, items: [
+          { name: "보스 1", anims: [["MOVE", "spine/monster_boss_1_move.gif"]] },
+          { name: "보스 2", anims: [["MOVE", "spine/monster_boss_2_move.gif"]] },
+          { name: "보스 3", anims: [["MOVE", "spine/monster_boss_3_move.gif"]] }
+        ] },
+        { title: "에픽", kind: "spine", cols: 4, items: [
+          { name: "에픽 1", anims: [["MOVE", "spine/epic_1_move.gif"]] },
+          { name: "에픽 2", anims: [["MOVE", "spine/epic_2_move.gif"]] },
+          { name: "에픽 3", anims: [["MOVE", "spine/epic_3_move.gif"]] },
+          { name: "에픽 4", anims: [["MOVE", "spine/epic_4_move.gif"]] },
+          { name: "에픽 5", anims: [["MOVE", "spine/epic_5_move.gif"]] },
+          { name: "에픽 6", anims: [["MOVE", "spine/epic_6_move.gif"]] }
+        ] },
+        { title: "일반", kind: "spine", cols: 4, items: [
+          { name: "일반 1", anims: [["MOVE", "spine/monster_1_move.gif"]] },
+          { name: "일반 2", anims: [["MOVE", "spine/monster_2_move.gif"]] },
+          { name: "일반 3", anims: [["MOVE", "spine/monster_5_move.gif"]] }
+        ] }
+      ] },
+      { title: "UI / UX", groups: [
+        { title: "타이틀 · 로비", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "a1", name: "타이틀" }, { f: "a2", name: "로그인" }, { f: "a3", name: "스테이지 맵" },
+          { f: "d1", name: "스태미나 구매" }, { f: "c9", name: "설정" }
+        ] },
+        { title: "영웅", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "a6", name: "영웅 목록" }, { f: "a7", name: "보유 영웅" }, { f: "a8", name: "영웅 상세 · 일반" },
+          { f: "a9", name: "영웅 상세 · 일반 2" }, { f: "b1", name: "영웅 상세 · 희귀" }, { f: "b2", name: "영웅 상세 · 영웅" },
+          { f: "b3", name: "영웅 상세 · 전설" }, { f: "b4", name: "영웅 상세 · 신화" }
+        ] },
+        { title: "유물 · 보물", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "b9", name: "유물 목록" }, { f: "c1", name: "유물 상세" }, { f: "c2", name: "광고 보상" },
+          { f: "c3", name: "보물 상자" }, { f: "c4", name: "보물 뽑기" }, { f: "c5", name: "보물 뽑기 결과" },
+          { f: "c6", name: "누적 보상" }, { f: "c7", name: "확률 정보" }, { f: "c8", name: "확률 정보 2" }
+        ] },
+        { title: "상점", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "a4", name: "VIP 상점" }, { f: "a5", name: "첫 결제 보너스" }, { f: "b5", name: "패키지" },
+          { f: "b6", name: "일일 상점" }, { f: "b7", name: "재화 상점" }, { f: "b8", name: "재료 상점" }
+        ] },
+        { title: "인게임", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "d2", name: "전투" }, { f: "d3", name: "유닛 배치" }, { f: "d4", name: "미션" },
+          { f: "d5", name: "현상금" }, { f: "d6", name: "현상금 진행" }, { f: "d7", name: "마석 채굴" },
+          { f: "d8", name: "강화" }, { f: "d9", name: "운빨" }, { f: "e1", name: "웨이브 성공" },
+          { f: "e2", name: "전투 2" }, { f: "e3", name: "최종 보상" }
+        ] }
+      ] },
+      { title: "UI 연출", groups: [
+        { title: "인게임 연출", kind: "spine", fx: true, cols: 4, items: [
+          { name: "보스 출현", anims: [["GIF", "spine/fx-boss.gif"]] },
+          { name: "초월 소환", anims: [["GIF", "spine/fx-transcend.gif"]] },
+          { name: "소환 레벨업", anims: [["GIF", "spine/fx-summon-levelup.gif"]] },
+          { name: "게임 종료", anims: [["GIF", "spine/fx-game-end.gif"]] }
+        ] }
+      ] }
+    ]
+  },
+  {
+    id: "mad-truck", title: "매드 트럭", ko: "",
+    genre: "머지 디펜스", year: "", role: "UI/UX · UI 연출 · 광고 · 스토어 배너", tools: "",
+    orient: "portrait", hue: [32, 90], cover: "", icon: "images/mad-truck/icon.jpg",
+    summary: "UI / UX / UI 연출 / 광고 , 스토어배너",
+    screens: [],
+    dir: "images/mad-truck/",
+    strip: ["a1", "a3", "a4", "b1", "b3"],
+    sections: [
+      { title: "UI 연출", groups: [
+        { title: "카드 연출", kind: "spine", fx: true, cols: 5, stageRatio: "9 / 16", items: [
+          { name: "카드 오픈", anims: [["GIF", "fx/fx-card-open.gif"]] }
+        ] },
+        { title: "인게임 연출", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "b1", name: "보스 등장" }, { f: "b2", name: "부스터" }, { f: "b3", name: "승리" }
+        ] }
+      ] },
+      { title: "UI / UX", groups: [
+        { title: "로비", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "a1", name: "스테이지 로비" }, { f: "a2", name: "튜토리얼" }, { f: "b4", name: "강화 카드" },
+          { f: "b5", name: "강화 카드 선택" }, { f: "b6", name: "VIP 패키지" }, { f: "b7", name: "설정" }, { f: "b8", name: "설정 · 끄기" }
+        ] },
+        { title: "인게임", cols: 5, ratio: "1080 / 2400", items: [
+          { f: "a3", name: "전투" }, { f: "a4", name: "카드 선택" }, { f: "a5", name: "일시 정지" },
+          { f: "a6", name: "VIP 제안 · 2배속" }, { f: "a7", name: "광고 보상" }, { f: "a8", name: "유닛 배치" }, { f: "a9", name: "유닛 합성" }
+        ] }
+      ] }
+    ]
+  },
+  {
+    id: "block-the-gate", title: "입구 틀어 막기", ko: "",
+    genre: "전략 타워 디펜스", year: "", role: "UI/UX · UI 연출 · 광고 · 스토어 배너", tools: "",
+    orient: "portrait", hue: [44, 232], cover: "", icon: "images/block-the-gate/icon.jpg",
+    summary: "UI / UX / UI 연출 / 광고 , 스토어배너",
+    screens: [],
+    dir: "images/block-the-gate/",
+    strip: ["a1", "fx/fx-summon.gif", "fx/fx-card-idle.gif", "fx/fx-card-open.gif", "fx/fx-produce.gif"],
+    sections: [
+      { title: "UI 연출", groups: [
+        { title: "화면 연출", kind: "spine", fx: true, cols: 5, stageRatio: "9 / 16", items: [
+          { name: "소환", anims: [["GIF", "fx/fx-summon.gif"]] },
+          { name: "카드 대기", anims: [["GIF", "fx/fx-card-idle.gif"]] },
+          { name: "카드 오픈", anims: [["GIF", "fx/fx-card-open.gif"]] },
+          { name: "생산", anims: [["GIF", "fx/fx-produce.gif"]] },
+          { name: "뽑기", anims: [["GIF", "fx/fx-gacha.gif"]] },
+          { name: "카드 선택", anims: [["GIF", "fx/fx-card.gif"]] },
+          { name: "미네랄 채굴", anims: [["GIF", "fx/fx-mineral.gif"]] },
+          { name: "상점", anims: [["GIF", "fx/fx-shop.gif"]] },
+          { name: "VIP", anims: [["GIF", "fx/fx-vip.gif"]] }
+        ] }
+      ] },
+      { title: "UI / UX", groups: [
+        { title: "로비", cols: 5, ratio: "1080 / 2340", items: [
+          { f: "a1", name: "타이틀" }, { f: "a2", name: "로비" }, { f: "a3", name: "플레이어 정보" },
+          { f: "a4", name: "아바타" }, { f: "a7", name: "난이도 랭킹" }, { f: "b1", name: "난이도 변경" },
+          { f: "a8", name: "설정" }, { f: "a9", name: "업데이트 안내" }, { f: "d2", name: "배틀 패스" }
+        ] },
+        { title: "상점", cols: 5, ratio: "1080 / 2340", items: [
+          { f: "a5", name: "VIP 패키지" }, { f: "a6", name: "첫 결제 보너스" }, { f: "b2", name: "패키지" },
+          { f: "b3", name: "일일 상점" }, { f: "b4", name: "다이아 상점" }, { f: "b5", name: "재화 상점" }
+        ] },
+        { title: "유닛 · 보물", cols: 5, ratio: "1080 / 2340", items: [
+          { f: "b6", name: "유닛 목록" }, { f: "b7", name: "칩 상세" }, { f: "b8", name: "보물 상자" }, { f: "b9", name: "보물 상자 진행" }
+        ] },
+        { title: "인게임", cols: 5, ratio: "1080 / 2340", items: [
+          { f: "c1", name: "전투 시작" }, { f: "c2", name: "웨이브" }, { f: "c3", name: "골드 부족" },
+          { f: "c4", name: "현상금" }, { f: "c5", name: "조합" }, { f: "c6", name: "카드 선택" },
+          { f: "c7", name: "채굴" }, { f: "c8", name: "강화" }, { f: "c9", name: "보스 정보" }, { f: "d1", name: "최종 결과" }
+        ] }
+      ] }
+    ]
+  },
+  {
+    id: "marine-too-strong", title: "마린이 너무 강함", ko: "",
+    genre: "로그라이크 디펜스", year: "", role: "UI/UX · UI 연출 · 광고 · 스토어 배너", tools: "",
+    orient: "portrait", hue: [36, 226], cover: "", icon: "images/marine-too-strong/icon.jpg",
+    summary: "UI / UX / UI 연출 / 광고 , 스토어배너",
+    screens: [],
+    dir: "images/marine-too-strong/",
+    strip: ["a1", "a2", "c6", "d7", "d8"],
+    sections: [
+      { title: "UI / UX", groups: [
+        { title: "타이틀 · 로비", cols: 5, ratio: "1080 / 2340", items: [
+          { f: "a1", name: "타이틀" }, { f: "a2", name: "로비" }, { f: "a3", name: "프로필 정보" },
+          { f: "a4", name: "프로필 변경" }, { f: "a5", name: "스태미나 구매" }, { f: "a7", name: "아이템 정보" },
+          { f: "a8", name: "설정" }, { f: "a9", name: "스테이지 정보" }, { f: "b6", name: "스테이지 정복" }
+        ] },
+        { title: "상점", cols: 5, ratio: "1080 / 2340", items: [
+          { f: "a6", name: "다이아 상점" }, { f: "b1", name: "플래티넘 카드" }, { f: "b2", name: "골드 카드" },
+          { f: "b3", name: "신입 패키지" }, { f: "b7", name: "상점" }, { f: "b8", name: "상점 2" },
+          { f: "b9", name: "재료 상점" }, { f: "c1", name: "일일 상점" }, { f: "c2", name: "주간 상점" }
+        ] },
+        { title: "유닛 · 연구", cols: 5, ratio: "1080 / 2340", items: [
+          { f: "c3", name: "기지 · 장비" }, { f: "c4", name: "연구" }, { f: "c5", name: "카드 해금" },
+          { f: "c6", name: "해병" }, { f: "c7", name: "궁극기" }, { f: "c8", name: "스킨" },
+          { f: "c9", name: "스킨 2" }, { f: "d1", name: "프리셋" }, { f: "d2", name: "장비 슬롯" },
+          { f: "d3", name: "유닛 목록" }, { f: "d4", name: "유닛 상세" }
+        ] },
+        { title: "인게임", cols: 5, ratio: "1080 / 2340", items: [
+          { f: "d5", name: "레벨업 선택" }, { f: "d6", name: "카드 선택" }, { f: "d7", name: "전투" }
+        ] }
+      ] },
+      { title: "UI 연출", groups: [
+        { title: "보상 · 결과 연출", cols: 5, ratio: "1080 / 2340", items: [
+          { f: "b4", name: "첫 구매 보너스" }, { f: "b5", name: "보상 획득" }, { f: "d8", name: "패배" }, { f: "d9", name: "레벨업" }
+        ] }
+      ] }
+    ]
+  },
+  {
+    id: "poker-random-arena", title: "포커 랜덤 아레나", ko: "",
+    genre: "포커 디펜스", year: "", role: "아트 전체", tools: "",
+    orient: "landscape", hue: [152, 4], cover: "images/poker-random-arena/a1.jpg", icon: "images/poker-random-arena/icon.jpg",
+    video: "images/poker-random-arena/poker.mp4",
+    summary: "아트 전체 (캐릭터, 몬스터, 맵, UI, 연출 등)",
+    screens: [],
+    dir: "images/poker-random-arena/",
+    sections: [
+      { title: "UI / UX", groups: [
+        { title: "타이틀 · 로비", cols: 3, ratio: "2340 / 1080", items: [
+          { f: "a1", name: "타이틀" }, { f: "a2", name: "로비" }, { f: "a3", name: "프로필 설정" },
+          { f: "a4", name: "프로필 프레임" }, { f: "a5", name: "구매" }, { f: "a6", name: "설정" },
+          { f: "b1", name: "출석 체크" }, { f: "b2", name: "랭킹" }
+        ] },
+        { title: "퀘스트 · 패스", cols: 3, ratio: "2340 / 1080", items: [
+          { f: "a7", name: "퀘스트" }, { f: "a8", name: "보상 획득" }, { f: "a9", name: "업적" }, { f: "b7", name: "패스" }
+        ] },
+        { title: "카드 뽑기", cols: 3, ratio: "2340 / 1080", items: [
+          { f: "b3", name: "행운 카드 뽑기" }, { f: "b4", name: "카드 선택" }, { f: "b5", name: "카드 획득" }
+        ] },
+        { title: "영웅 · 카드 스킨", cols: 3, ratio: "2340 / 1080", items: [
+          { f: "c3", name: "영웅" }, { f: "c4", name: "카드 스킨" }, { f: "c5", name: "카드 스킨 2" },
+          { f: "c6", name: "카드 스킨 3" }, { f: "c7", name: "유물" }
+        ] },
+        { title: "상점", cols: 3, ratio: "2340 / 1080", items: [
+          { f: "b6", name: "올인원 패키지" }, { f: "b8", name: "패키지" }, { f: "b9", name: "패키지 2" },
+          { f: "c1", name: "다이아 상점" }, { f: "c2", name: "재화 상점" }, { f: "d1", name: "패키지 제안" }
+        ] },
+        { title: "인게임", cols: 3, ratio: "2340 / 1080", items: [
+          { f: "c8", name: "전투" }, { f: "c9", name: "포커 핸드" }, { f: "d2", name: "족보 정보" }, { f: "d3", name: "패배" }
+        ] }
+      ] }
+    ]
+  },
+  {
+    id: "marine-survival", title: "마린생존기", ko: "",
+    genre: "방치형 RPG", year: "", role: "AI 1인 개발 · UI/UX · UI 연출 · 광고 · 스토어 배너", tools: "",
+    orient: "portrait", hue: [218, 30], cover: "", icon: "images/marine-survival/icon.jpg",
+    summary: "AI 1인 개발 / UI / UX / UI 연출 / 광고 , 스토어배너",
+    screens: [],
+    dir: "images/marine-survival/",
+    strip: ["a1", "a3", "promo.mp4", "b4", "c5"],
+    sections: [
+      { title: "광고 영상", groups: [
+        { title: "프로모션 영상", kind: "video", src: "promo.mp4", poster: "a1-t.jpg", note: "스토어 · 광고 집행용으로 제작한 세로형 프로모션 영상" }
+      ] },
+      { title: "UI / UX", groups: [
+        { title: "타이틀 · 메인", cols: 5, ratio: "1080 / 1920", items: [
+          { f: "a1", name: "타이틀" }, { f: "a2", name: "스토리 대화" }, { f: "a3", name: "메인 전투" }, { f: "a7", name: "절전 모드" }
+        ] },
+        { title: "팝업", cols: 5, ratio: "1080 / 1920", items: [
+          { f: "a4", name: "출석 보상" }, { f: "a5", name: "랭킹" }, { f: "a6", name: "버프" },
+          { f: "a8", name: "옵션" }, { f: "a9", name: "다이아 자동 획득" }, { f: "b6", name: "토벌" },
+          { f: "b7", name: "다이아 광산" }, { f: "b8", name: "자동 업그레이드" }, { f: "b9", name: "전투 회귀" }
+        ] },
+        { title: "상점 · 패스", cols: 5, ratio: "1080 / 1920", items: [
+          { f: "b1", name: "광고 제거" }, { f: "b2", name: "스페셜 패키지" }, { f: "b3", name: "다이아 상점" },
+          { f: "b4", name: "시즌 패스" }, { f: "b5", name: "VIP 패스" }, { f: "c4", name: "주간 상점" }
+        ] },
+        { title: "드론 · 무기 · 스킨 · 유물", cols: 5, ratio: "1080 / 1920", items: [
+          { f: "c1", name: "드론" }, { f: "c2", name: "드론 상세" }, { f: "c3", name: "무기" },
+          { f: "c5", name: "스킨" }, { f: "c6", name: "스킨 상세" }, { f: "c7", name: "유물" }
+        ] }
+      ] }
+    ]
+  },
+  {
+    id: "pixel-tank", title: "Pixel Tank", ko: "",
+    genre: "방치형 RPG", year: "", role: "UI 컨셉", tools: "",
+    orient: "portrait", hue: [96, 150], cover: "", icon: "images/pixel-tank/icon.jpg",
+    summary: "UI 컨셉 제작",
+    screens: [],
+    dir: "images/pixel-tank/",
+    strip: ["a1", "a2"],
+    sections: [
+      { title: "UI 컨셉", groups: [
+        { title: "화면", cols: 5, ratio: "1080 / 1920", items: [
+          { f: "a1", name: "인게임" }, { f: "a2", name: "팝업 프레임" }
+        ] }
+      ] }
+    ]
+  },
+  {
+    id: "pixel-knight", title: "Pixel Knight", ko: "",
+    genre: "방치형 RPG", year: "", role: "UI/UX · UI 연출", tools: "", status: "개발 중단 · 미출시",
+    orient: "portrait", hue: [140, 200], cover: "", icon: "images/pixel-knight/icon.jpg",
+    summary: "UI / UX / UI 연출",
+    screens: [],
+    dir: "images/pixel-knight/",
+    strip: ["a1", "b7", "c3", "d4", "d8"],
+    sections: [
+      { title: "UI 연출", groups: [
+        { title: "상점 연출", kind: "spine", fx: true, cols: 5, stageRatio: "9 / 16", items: [
+          { name: "상점 1", anims: [["GIF", "fx/fx-shop-1.gif"]] },
+          { name: "상점 2", anims: [["GIF", "fx/fx-shop-2.gif"]] },
+          { name: "상점 3", anims: [["GIF", "fx/fx-shop-3.gif"]] }
+        ] }
+      ] },
+      { title: "UI / UX", groups: [
+        { title: "메인 · 성장", cols: 5, ratio: "1080 / 1920", items: [
+          { f: "a1", name: "메인" }, { f: "a2", name: "레벨업" }, { f: "a7", name: "메뉴" },
+          { f: "b5", name: "오프라인 보상" }, { f: "a8", name: "절전 모드" }
+        ] },
+        { title: "팝업", cols: 5, ratio: "1080 / 1920", items: [
+          { f: "a3", name: "광고 버프" }, { f: "a4", name: "광고 버프 활성" }, { f: "a5", name: "일일 미션" },
+          { f: "a6", name: "반복 미션" }, { f: "a9", name: "다이아 부족" }, { f: "b1", name: "패배 안내" },
+          { f: "b2", name: "우편함" }, { f: "b3", name: "공지 사항" }, { f: "b4", name: "업데이트 안내" }, { f: "b6", name: "7일 로그인" }
+        ] },
+        { title: "진화", cols: 5, ratio: "1080 / 1920", items: [
+          { f: "b7", name: "진화" }, { f: "b8", name: "승급 확인" }, { f: "b9", name: "진화 성공" }
+        ] },
+        { title: "동료 · 스킬 · 장비 · 유물", cols: 5, ratio: "1080 / 1920", items: [
+          { f: "c1", name: "동료" }, { f: "c2", name: "동료 상세" }, { f: "c3", name: "스킬" },
+          { f: "c4", name: "스킬 상세" }, { f: "c5", name: "장비" }, { f: "c6", name: "유물" },
+          { f: "c7", name: "유물 상세" }, { f: "d7", name: "영웅" }
+        ] },
+        { title: "소환 · 상점", cols: 5, ratio: "1080 / 1920", items: [
+          { f: "c9", name: "소환 상점" }, { f: "c8", name: "소환 확률" }, { f: "d1", name: "소환 결과" },
+          { f: "d2", name: "광고 소환" }, { f: "d3", name: "마법 솥" }, { f: "d8", name: "룰렛" }
+        ] },
+        { title: "던전 · 랭킹", cols: 5, ratio: "1080 / 1920", items: [
+          { f: "d4", name: "던전" }, { f: "d5", name: "EXP 던전" }, { f: "d6", name: "보상 획득" }, { f: "d9", name: "랭킹" }
+        ] }
+      ] }
+    ]
+  }
+];
+
+// Front section: intro, contacts, career summary
+const profile = {
+  lead: "게임 UI 디자이너 전상철",
+  intro: [
+    "글로벌 라이브 서비스부터 방치형 · 디펜스 · 머지 장르 등 모바일 게임 UI를 만들어 왔습니다.",
+    "UI/UX 설계와 UI 연출, 캐릭터 스파인, 광고 · 스토어 배너까지 게임 화면에 필요한 작업을 처음부터 끝까지 맡아 왔습니다."
+  ],
+  contacts: [["이름", "전상철"], ["연락처", "010-4477-9452"], ["이메일", "melldon@naver.com"]],
+  total: "총 경력 6년 3개월",
+  skills: [
+    { name: "Adobe Photoshop", icon: "images/skills/photoshop.png", desc: "게임 UI 그래픽 제작" },
+    { name: "Unity", icon: "images/skills/unity.svg", desc: "UI 프리팹 구성, 인게임 UI 배치" },
+    { name: "Spine", icon: "images/skills/spine.png", desc: "스파인 애니메이션 제작" },
+    { name: "Notion", icon: "images/skills/notion.png", desc: "작업 일정 관리, 문서화, 협업 워크스페이스 구축" },
+    { name: "Claude", icon: "images/skills/claude.png", desc: "AI를 활용한 개발" }
+  ]
+};
+
+// Companies, newest first. Projects show in the order listed in ids.
+// role and notes feed the experience list; entries without a period are left out of it.
+const companies = [
+  { name: "개인작업물", period: "", ids: ["poker-random-arena", "pixel-tank"] },
+  { name: "GAKE", period: "2024 – 2026", role: "", ids: ["marine-survival", "marine-too-strong", "block-the-gate", "mad-truck", "pixel-knight", "surprise-defense", "cat-fortress"],
+    notes: ["디펜스 게임 UI/UX 전체, UI 연출, 캐릭터 스파인","광고 · 스토어 배너 제작"] },
+  { name: "Act Seven", period: "2023 – 2024", role: "", ids: ["gotcha", "dragon-slayer", "eternal-heroes", "sonyeo-chongsa"],
+    notes: ["방치형 RPG · 디펜스 게임 UI/UX 전체","광고 · 스토어 배너 제작"] },
+  { name: "Studio B Side", period: "2020 – 2022", role: "", ids: ["counter-side"],
+    notes: ["글로벌 라이브 서비스 운영 UI", "이벤트 · 채용 배너, 아이콘 리소스 제작"] }
+];
+// The Claude-hosted copy has a file limit, so it ships only the smaller preview images
+const LITE = !/(github\.io|localhost)$/.test(location.hostname);
+const byId = id => projects.find(p => p.id === id);
+const ordered = companies.flatMap(c => c.ids.map(byId));
+const companyOf = p => companies.find(c => c.ids.includes(p.id));
+
+const app = document.getElementById("app");
+const lb = document.getElementById("lb");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+function shot(p, s, { orient = s.orient || p.orient, src, crop } = {}) {
+  const cls = "shot" + (orient === "portrait" ? " portrait" : "") + (src && !crop ? " has-img" : "");
+  if (src) return `<div class="${cls}"><img src="${esc(src)}" alt="${esc(p.title + " " + s.name)}" loading="lazy"></div>`;
+  const [h1, h2] = p.hue;
+  const bg = `background: linear-gradient(140deg, hsl(${h1} 55% 22%), hsl(${h2} 62% 44%));`;
+  if (s.kind === "title") {
+    return `<div class="${cls}" role="img" aria-label="${esc(p.title)} 타이틀 화면 자리"><div class="ph ph-title" style="${bg}">
+      <div><div class="logo">${esc(p.title)}</div><div class="sub">${esc(p.genre)}</div></div>
+      <div class="tap">TAP TO START</div></div></div>`;
+  }
+  const tiles = "<i></i>".repeat((s.cols || 4) * (orient === "portrait" ? 3 : 2));
+  return `<div class="${cls}" role="img" aria-label="${esc(s.name)} 화면 자리"><div class="ph ph-ui" style="${bg}">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <div class="body" style="--cols:${s.cols || 4}">${tiles}</div>
+    <div class="bar"><i></i><i></i><i></i><i></i></div>
+    <span class="label">${esc(s.name)}</span></div></div>`;
+}
+
+// Strip entries are screenshot ids ("a1") or animation paths ("fx/clip.gif")
+const stripSrc = (p, f) => p.dir + (f.includes(".") ? f : f + "-t.jpg");
+const stripBg = p =>`background: linear-gradient(140deg, hsl(${p.hue[0]} 40% 16%), hsl(${p.hue[1]} 45% 32%)); --n: ${p.strip.length};`;
+
+function icon(p) {
+  if (p.icon) return `<div class="icon"><img src="${esc(p.icon)}" alt="${esc(p.title)} 앱 아이콘"></div>`;
+  const [h1, h2] = p.hue;
+  const initials = p.title.split(" ").map(w => w[0]).join("").slice(0, 2);
+  return `<div class="icon ph-icon" role="img" aria-label="${esc(p.title)} 아이콘 자리" style="background: linear-gradient(140deg, hsl(${h1} 55% 24%), hsl(${h2} 62% 46%));">${esc(initials)}</div>`;
+}
+
+function renderIndex() {
+  document.title = "Game UI Portfolio (Jeon Sang Cheol)";
+  app.innerHTML = `
+    <section class="profile">
+      <div class="intro-q">
+        <h1 class="sr-only">${esc(profile.lead)}</h1>
+        ${profile.intro.map(t => `<p>${esc(t)}</p>`).join("")}
+      </div>
+      <ul class="contact-list">
+        ${profile.contacts.map(([k, v]) => `<li><b>${esc(k)}:</b> <span>${esc(v)}</span></li>`).join("")}
+      </ul>
+    </section>
+    <section class="exp">
+      <div class="exp-label"><h2>Professional Experience</h2><span>경력 사항</span></div>
+      <div class="exp-body">
+        ${profile.total ? `<p class="exp-total">${esc(profile.total)}</p>` : ""}
+        ${companies.filter(c => c.period).map(c => `
+          <article class="exp-item">
+            <h3><b>${esc(c.name)}</b>${c.role ? `<span class="sep">|</span><span>${esc(c.role)}</span>` : ""}<span class="period">(${esc(c.period.replace("–", "~"))})</span></h3>
+            <ul>
+              ${(c.notes || []).map(n => `<li>${esc(n)}</li>`).join("")}
+              <li>참여 프로젝트: ${c.ids.map(byId).map(p => `<a href="#${p.id}">${esc(p.title)}</a>`).join(", ")}</li>
+            </ul>
+          </article>`).join("")}
+      </div>
+    </section>
+    <section class="exp skills">
+      <div class="exp-label"><h2>Skills</h2><span>사용 툴</span></div>
+      <div class="skill-grid">
+        ${profile.skills.map(s => `
+          <div class="skill">
+            <div class="skill-head"><img src="${esc(s.icon)}" alt="" width="28" height="28"><b>${esc(s.name)}</b></div>
+            <p>${esc(s.desc)}</p>
+          </div>`).join("")}
+      </div>
+    </section>
+    <div class="works-head"><h2>Works</h2><span class="count">Projects ${String(projects.length).padStart(2, "0")}</span></div>
+    ${companies.map(c => `
+      <section class="company">
+        <header class="co-head"><h2>${esc(c.name)}</h2><span>${esc(c.period)}</span></header>
+        <div class="apps">
+          ${c.ids.map(byId).map(p => `
+            <a class="app" href="#${p.id}">
+              ${icon(p)}
+              <div class="app-name"><b>${esc(p.title)}</b><span>${esc(p.genre)}</span></div>
+            </a>`).join("")}
+        </div>
+      </section>`).join("")}`;
+  if (matchMedia("(hover: hover)").matches) {
+    app.querySelectorAll(".app").forEach(a => {
+      const p = byId(a.getAttribute("href").slice(1));
+      a.addEventListener("mouseenter", () => showPreview(p, a));
+      a.addEventListener("focus", () => showPreview(p, a));
+      a.addEventListener("mouseleave", hidePreview);
+      a.addEventListener("blur", hidePreview);
+    });
+  }
+}
+
+// Preview: cover + the first piece of each work section
+const pv = document.createElement("div");
+pv.className = "pv";
+pv.setAttribute("aria-hidden", "true");
+document.body.append(pv);
+let pvTimer;
+
+function showPreview(p, anchor) {
+  clearTimeout(pvTimer);
+  pvTimer = setTimeout(() => {
+    const co = companyOf(p);
+    const picks = p.strip ? [] : (p.sections || []).map(s => s.groups[0].items[0]).slice(0, 3);
+    pv.innerHTML = (p.strip
+      ? `<div class="pv-strip" style="${stripBg(p)}">${p.strip.filter(f => !f.endsWith(".mp4")).map(f => `<img src="${esc(stripSrc(p, f))}" alt="">`).join("")}</div>`
+      : p.cover
+      ? `<div class="pv-cover"><img src="${esc(p.cover)}" alt=""></div>`
+      : `<div class="pv-empty">${icon(p)}<span>상세 화면 준비 중</span></div>`) +
+      (picks.length ? `<div class="pv-thumbs">${picks.map(it => `<div><img src="${esc(p.dir + it.f + "-t.jpg")}" alt=""></div>`).join("")}</div>` : "") +
+      `<div class="pv-meta"><b>${esc(p.title)}</b><span>${esc(p.genre)}${co ? ` · ${esc(co.name)}` : ""}</span>${p.role && !/입력/.test(p.role) ? `<span>${esc(p.role)}</span>` : ""}</div>`;
+    const r = anchor.querySelector(".icon").getBoundingClientRect();
+    const w = pv.offsetWidth, h = pv.offsetHeight, gap = 16;
+    let x = r.right + gap;
+    if (x + w > innerWidth - 16) x = r.left - gap - w;
+    x = Math.max(16, x);
+    const y = Math.min(Math.max(16, r.top + r.height / 2 - h / 2), innerHeight - h - 16);
+    pv.style.left = x + "px";
+    pv.style.top = y + "px";
+    pv.classList.add("on");
+  }, 120);
+}
+
+function hidePreview() {
+  clearTimeout(pvTimer);
+  pv.classList.remove("on");
+}
+
+function renderDetail(p) {
+  document.title = p.title + " · Game UI Portfolio";
+  const i = ordered.indexOf(p);
+  const prev = ordered[(i - 1 + ordered.length) % ordered.length];
+  const next = ordered[(i + 1) % ordered.length];
+  const co = companyOf(p);
+  const sub = [p.ko, co && co.name, co && co.period].filter(Boolean).join(" · ");
+  app.innerHTML = `
+    <a class="back" href="#">← 전체 프로젝트</a>
+    <section class="d-head">
+      ${icon(p)}
+      <div>
+        <h1>${esc(p.title)}</h1>
+        ${sub ? `<span class="ko">${esc(sub)}</span>` : ""}
+      </div>
+    </section>
+    ${p.video
+      ? `<div class="hero-video"><video src="${esc(p.video)}" poster="${esc(p.cover)}" autoplay muted loop playsinline aria-label="${esc(p.title)} 플레이 영상"></video></div>`
+      : p.strip
+      ? `<div class="strip" style="${stripBg(p)}">${p.strip.map(f => f.endsWith(".mp4")
+        ? `<video src="${esc(p.dir + f)}" autoplay muted loop playsinline aria-label="${esc(p.title)} 영상"></video>`
+        : `<img src="${esc(stripSrc(p, f))}" alt="${esc(p.title)} 화면">`).join("")}</div>`
+      : shot(p, { kind: "title", name: "타이틀" }, { orient: "landscape", src: p.cover, crop: true })}
+    <dl class="meta">
+      ${[["Genre", p.genre], ["Role", p.role], ["Year", p.year], ["Tools", p.tools], ["Status", p.status]].filter(([, v]) => v)
+        .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}
+    </dl>
+    ${p.summary ? `<section class="overview">
+      <h3>Overview</h3>
+      <p>${esc(p.summary)}</p>
+    </section>` : `<div style="height:48px"></div>`}
+    ${p.sections ? renderSections(p) : renderScreens(p)}
+    <nav class="pager">
+      <a href="#${prev.id}"><small>이전 프로젝트</small><b>${esc(prev.title)}</b></a>
+      <a href="#${next.id}"><small>다음 프로젝트</small><b>${esc(next.title)}</b></a>
+    </nav>`;
+  app.querySelectorAll(".tile button, button.spine-stage").forEach(b => b.addEventListener("click", () => openLightbox(+b.dataset.i)));
+  app.querySelectorAll("figure:not(.tile)").forEach(f => {
+    f.querySelector(".shot").addEventListener("click", () => {
+      const s = p.screens[+f.dataset.n];
+      lbItems = [];
+      lb.innerHTML = `<div>${shot(p, s, { src: s.src })}<div class="cap">${esc(s.name)}</div></div>`;
+      lb.hidden = false;
+    });
+  });
+}
+
+// Grouped work sections; fills lbItems in display order for the lightbox
+function renderSections(p) {
+  lbItems = [];
+  return p.sections.map(sec => {
+    const count = sec.groups.reduce((n, g) => n + (g.items ? g.items.length : 1), 0);
+    return `<section class="sec">
+      <div class="sec-head"><h2>${esc(sec.title)}</h2><span>${count}</span></div>
+      ${sec.groups.map(g => g.kind === "spine" ? renderSpines(p, g) : g.kind === "video" ? `
+        <div class="grp">
+          <div class="grp-head"><h3>${esc(g.title)}</h3>${g.note ? `<p>${esc(g.note)}</p>` : ""}</div>
+          <video class="promo" src="${esc(p.dir + g.src)}" poster="${esc(p.dir + g.poster)}" controls playsinline preload="metadata"></video>
+        </div>` : `
+        <div class="grp">
+          <div class="grp-head"><h3>${esc(g.title)}</h3>${g.note ? `<p>${esc(g.note)}</p>` : ""}</div>
+          <div class="tiles${g.lead ? " lead" : ""}" data-cols="${g.cols}" style="--cols:${g.cols}">
+            ${g.items.map((it, k) => {
+              const full = p.dir + it.f + (LITE ? "-t.jpg" : ".jpg");
+              const i = lbItems.push({ src: full, name: it.name, group: g.title }) - 1;
+              const src = g.lead && k === 0 ? full : p.dir + it.f + "-t.jpg";
+              return `<figure class="tile">
+                <button type="button" data-i="${i}" aria-label="${esc(it.name)} 크게 보기"><img src="${src}" alt="${esc(g.title + " " + it.name)}" loading="lazy" style="aspect-ratio:${g.ratio}"></button>
+                <figcaption>${esc(it.name)}</figcaption>
+              </figure>`;
+            }).join("")}
+          </div>
+        </div>`).join("")}
+    </section>`;
+  }).join("");
+}
+
+// Spine animation cards; chips switch between the character's animations
+function renderSpines(p, g) {
+  return `
+    <div class="grp">
+      <div class="grp-head"><h3>${esc(g.title)}</h3>${g.note ? `<p>${esc(g.note)}</p>` : ""}</div>
+      <div class="spines${g.fx ? " fx" : ""}" style="--cols:${g.cols}">
+        ${g.items.map(it => {
+          const img = `<img src="${esc(p.dir + it.anims[0][1])}" alt="${esc(it.name)} ${g.fx ? "연출" : esc(it.anims[0][0]) + " 애니메이션"}" loading="lazy">`;
+          // UI effects open in the lightbox; spines switch animations with chips
+          const ratio = g.stageRatio ? ` style="aspect-ratio:${g.stageRatio}"` : "";
+          const stage = g.fx
+            ? `<button type="button" class="spine-stage"${ratio} data-i="${lbItems.push({ src: p.dir + it.anims[0][1], name: it.name, group: g.title }) - 1}" aria-label="${esc(it.name)} 크게 보기">${img}</button>`
+            : `<div class="spine-stage"${ratio}>${img}</div>`;
+          const tags = g.fx ? "" : it.anims.length > 1
+            ? `<span class="chips">${it.anims.map(([label, f], k) =>
+                `<button type="button" class="chip" aria-pressed="${k === 0}" data-src="${esc(p.dir + f)}" data-label="${esc(label)}">${esc(label)}</button>`).join("")}</span>`
+            : `<span class="chip-label">${esc(it.anims[0][0])}</span>`;
+          return `
+          <figure class="spine">
+            ${stage}
+            <figcaption><b>${esc(it.name)}</b>${tags}</figcaption>
+          </figure>`;
+        }).join("")}
+      </div>
+    </div>`;
+}
+
+app.addEventListener("click", e => {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  const card = chip.closest(".spine");
+  const img = card.querySelector(".spine-stage img");
+  img.src = chip.dataset.src;
+  img.alt = `${card.querySelector("b").textContent} ${chip.dataset.label} 애니메이션`;
+  card.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === chip));
+});
+
+let lbItems = [], lbIndex = 0;
+function openLightbox(i) {
+  lbIndex = (i + lbItems.length) % lbItems.length;
+  const it = lbItems[lbIndex];
+  lb.innerHTML = `
+    <button type="button" class="lb-nav lb-prev" aria-label="이전 이미지">‹</button>
+    <figure class="lb-fig"><img src="${esc(it.src)}" alt="${esc(it.group + " " + it.name)}">
+      <figcaption>${esc(it.group)} · ${esc(it.name)}<span>${lbIndex + 1} / ${lbItems.length}</span></figcaption></figure>
+    <button type="button" class="lb-nav lb-next" aria-label="다음 이미지">›</button>`;
+  lb.hidden = false;
+}
+
+function renderScreens(p) {
+  return `
+    <div class="gallery-head"><span>Screens</span><span>${p.screens.length}</span></div>
+    ${p.screens.length ? "" : `<p class="empty">화면 이미지를 준비하고 있습니다.</p>`}
+    <section class="gallery">
+      ${p.screens.map((s, n) => `
+        <figure class="${s.orient || p.orient}" data-n="${n}">
+          ${shot(p, s, { src: s.src })}
+          <figcaption><b>${esc(s.name)}</b>${s.note ? `<span>${esc(s.note)}</span>` : ""}</figcaption>
+        </figure>`).join("")}
+    </section>`;
+}
+
+function route() {
+  const id = location.hash.slice(1);
+  const p = projects.find(x => x.id === id);
+  lb.hidden = true;
+  hidePreview();
+  p ? renderDetail(p) : renderIndex();
+  window.scrollTo(0, 0);
+}
+
+lb.addEventListener("click", e => {
+  const nav = e.target.closest(".lb-nav");
+  if (nav) openLightbox(lbIndex + (nav.classList.contains("lb-next") ? 1 : -1));
+  else if (!e.target.closest(".lb-fig img")) lb.hidden = true;
+});
+document.addEventListener("keydown", e => {
+  if (lb.hidden) return;
+  if (e.key === "Escape") lb.hidden = true;
+  else if (lbItems.length && e.key === "ArrowRight") openLightbox(lbIndex + 1);
+  else if (lbItems.length && e.key === "ArrowLeft") openLightbox(lbIndex - 1);
+});
+window.addEventListener("hashchange", route);
+route();
+</script>

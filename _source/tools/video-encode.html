@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>encode</title>
+<video id="v" src="src.mp4" muted playsinline preload="auto" style="width:320px"></video>
+<canvas id="c" width="1280" height="720" style="width:320px"></canvas>
+<pre id="log"></pre>
+<script>
+const log = m => document.getElementById("log").textContent += m + "\n";
+async function encode() {
+  const v = document.getElementById("v"), c = document.getElementById("c"), g = c.getContext("2d");
+  const type = ["video/mp4;codecs=avc1.4d0028", "video/mp4;codecs=avc1.42E01F", "video/mp4"].find(t => MediaRecorder.isTypeSupported(t));
+  if (!type) { log("no mp4 support"); return "no-mp4"; }
+  await new Promise(r => v.readyState >= 2 ? r() : v.addEventListener("loadeddata", r, { once: true }));
+  const stream = c.captureStream(30);
+  const rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 2400000 });
+  const chunks = [];
+  rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+  const done = new Promise(r => rec.onstop = r);
+  const draw = () => { g.drawImage(v, 0, 0, 1280, 720); if (!v.ended) v.requestVideoFrameCallback(draw); };
+  v.requestVideoFrameCallback(draw);
+  rec.start(1000);
+  await v.play();
+  await new Promise(r => v.addEventListener("ended", r, { once: true }));
+  rec.stop(); await done;
+  const blob = new Blob(chunks, { type: "video/mp4" });
+  await fetch("/upload", { method: "POST", body: blob });
+  log("done " + type + " " + blob.size);
+  return "done " + type + " " + blob.size;
+}
+</script>
